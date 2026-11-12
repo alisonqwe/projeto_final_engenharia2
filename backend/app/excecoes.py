@@ -14,3 +14,7 @@ class RecursoNaoEncontradoErro(Exception):
 
 class RegraDeNegocioErro(Exception):
     """A ação viola uma regra do negócio (ex.: data no passado)."""
+
+class AcessoNegadoErro(Exception):
+    """O usuário está logado, mas não tem permissão sobre este recurso."""
+

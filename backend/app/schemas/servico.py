@@ -1,6 +1,6 @@
 # app/schemas/servico.py
 from datetime import date
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,3 +26,7 @@ class ServicoResposta(BaseModel):
     data_inicial: date
     data_final: Optional[date]
     status: str
+
+class ServicoDecisao(BaseModel):
+    """O que o prestador envia: aceitar ou recusar. Qualquer outro valor é rejeitado (422)."""
+    decisao: Literal["ACEITAR", "RECUSAR"]

@@ -28,3 +28,10 @@ def exigir_cliente(usuario_logado: dict = Depends(obter_usuario_logado)) -> dict
     if usuario_logado["tipo"] != "CLIENTE":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Apenas clientes podem realizar esta ação.")
     return usuario_logado
+
+
+def exigir_prestador(usuario_logado: dict = Depends(obter_usuario_logado)) -> dict:
+    """Só deixa passar quem está logado como PRESTADOR."""
+    if usuario_logado["tipo"] != "PRESTADOR":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Apenas prestadores podem realizar esta ação.")
+    return usuario_logado
