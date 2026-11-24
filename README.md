@@ -8,7 +8,7 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 
 | Parte | Situação |
 |---|---|
-| Back-end (API REST + banco de dados) | Pronto e testado (22 casos de teste) |
+| Back-end (API REST + banco de dados) | Funcionalidades principais implementadas; 22 casos manuais documentados e 6 testes automatizados |
 | Front-end (React) | Em desenvolvimento |
 
 ## Equipe
@@ -161,7 +161,7 @@ Para as rotas protegidas: faça `POST /login`, copie o `token_acesso`, clique em
    `git checkout -b feature/nome-da-tarefa`
 3. **Faça commits pequenos**, com mensagens que dizem o que mudou, por exemplo:
    `feat: adiciona rota para listar serviços`, `fix: corrige validação do CPF`, `docs: atualiza o README`, `test: adiciona testes do login`.
-4. **Teste antes de enviar**: suba a API e confira a rota que você mexeu em `/docs`.
+4. **Teste antes de enviar**: execute `python -m pytest -v` na pasta `backend` e confira em `/docs` as rotas alteradas.
 5. **Envie a branch**: `git push -u origin feature/nome-da-tarefa`, e abra um *Pull Request* no GitHub para o grupo revisar.
 
 Regras importantes:
@@ -174,7 +174,6 @@ Regras importantes:
 
 - [ ] Rota `GET /servicos`: listar os serviços do usuário logado
 - [ ] Front-end em React: entrar e cadastrar, buscar prestadores, solicitar serviço, meus serviços
-- [ ] Testes automatizados do back-end (pytest)
 - [ ] Concluir e cancelar serviço
 - [ ] Avaliação do prestador após o serviço concluído
 - [ ] Gerenciamento e visualização do perfil, portfólio e fotos
@@ -182,11 +181,26 @@ Regras importantes:
 
 ## Testes
 
-Os casos de teste (CT01 a CT22), com resultado esperado e obtido, estão descritos no relatório da entrega. Foram executados pela documentação interativa (`/docs`).
+### Testes automatizados
+
+Os testes automatizados da API ficam em `backend/tests/` e usam um banco SQLite temporário em memória. Não é necessário iniciar o MySQL para executá-los.
+
+Na pasta `backend`, instale as dependências e execute:
+
+```bash
+pip install -r requirements.txt
+python -m pytest -v
+```
+
+Atualmente, há seis testes automatizados cobrindo cadastro de cliente, conflito por cadastro duplicado, login válido e inválido, busca filtrada de prestadores, solicitação de serviço e resposta do prestador.
+
+### Testes manuais
+
+Os casos de teste manuais CT01 a CT22, com resultados esperados e obtidos, estão descritos no relatório da entrega. Foram executados pela documentação interativa (`/docs`).
 
 ## Limitações atuais
 
 - Front-end ainda em desenvolvimento.
 - Sem painel administrativo, rotas de portfólio e fotos e integração com WhatsApp.
 - Não há rotas para concluir ou cancelar um serviço, nem para listar os serviços de cada usuário.
-- Testes ainda manuais.
+- A cobertura automatizada atual contempla os seis fluxos descritos acima; os demais cenários ainda dependem de testes manuais.
