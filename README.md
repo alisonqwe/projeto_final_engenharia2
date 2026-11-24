@@ -8,7 +8,7 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 
 | Parte | Situação |
 |---|---|
-| Back-end (API REST + banco de dados) | Funcionalidades principais implementadas; 22 casos manuais documentados e 6 testes automatizados |
+| Back-end (API REST + banco de dados) | Funcionalidades principais implementadas; 22 casos manuais documentados e 8 testes automatizados |
 | Front-end (React) | Em desenvolvimento |
 
 ## Equipe
@@ -28,6 +28,7 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 | RF04 | Busca de prestadores por especialidade e bairro, com paginação | `GET /prestadores` |
 | RF06 | Solicitação de serviço (somente cliente logado) | `POST /servicos` |
 | RF07 | Aceitar ou recusar um serviço (somente o prestador dono dele) | `PATCH /servicos/{id}/resposta` |
+| A definir | Consultar os serviços do cliente ou prestador autenticado | `GET /servicos` |
 
 ## Tecnologias
 
@@ -172,7 +173,6 @@ Regras importantes:
 
 ## Tarefas em aberto
 
-- [ ] Rota `GET /servicos`: listar os serviços do usuário logado
 - [ ] Front-end em React: entrar e cadastrar, buscar prestadores, solicitar serviço, meus serviços
 - [ ] Concluir e cancelar serviço
 - [ ] Avaliação do prestador após o serviço concluído
@@ -192,7 +192,7 @@ pip install -r requirements.txt
 python -m pytest -v
 ```
 
-Atualmente, há seis testes automatizados cobrindo cadastro de cliente, conflito por cadastro duplicado, login válido e inválido, busca filtrada de prestadores, solicitação de serviço e resposta do prestador.
+Atualmente, há oito testes automatizados cobrindo cadastro de cliente, conflito por cadastro duplicado, login válido e inválido, busca filtrada de prestadores, solicitação de serviço, listagem de serviços restrita ao cliente ou prestador autenticado e resposta do prestador.
 
 ### Testes manuais
 
@@ -203,4 +203,4 @@ Os casos de teste manuais CT01 a CT22, com resultados esperados e obtidos, estã
 - Front-end ainda em desenvolvimento.
 - Sem painel administrativo, rotas de portfólio e fotos e integração com WhatsApp.
 - Não há rotas para concluir ou cancelar um serviço, nem para listar os serviços de cada usuário.
-- A cobertura automatizada atual contempla os seis fluxos descritos acima; os demais cenários ainda dependem de testes manuais.
+- A cobertura automatizada atual contempla os oito casos descritos acima; os demais cenários ainda dependem de testes manuais.

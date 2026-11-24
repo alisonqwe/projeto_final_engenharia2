@@ -15,6 +15,24 @@ def buscar_servico_por_id(sessao_banco: Session, id_servico: int):
     return sessao_banco.query(Servico).filter(Servico.id == id_servico).first()
 
 
+def buscar_servicos_do_cliente(sessao_banco: Session, id_cliente: int) -> list[Servico]:
+    return (
+        sessao_banco.query(Servico)
+        .filter(Servico.cliente_id == id_cliente)
+        .order_by(Servico.id.desc())
+        .all()
+    )
+
+
+def buscar_servicos_do_prestador(sessao_banco: Session, id_prestador: int) -> list[Servico]:
+    return (
+        sessao_banco.query(Servico)
+        .filter(Servico.prestador_id == id_prestador)
+        .order_by(Servico.id.desc())
+        .all()
+    )
+
+
 def salvar_servico(sessao_banco: Session, servico_alterado: Servico) -> Servico:
     """Grava as alterações feitas em um serviço que já existe."""
     sessao_banco.commit()
