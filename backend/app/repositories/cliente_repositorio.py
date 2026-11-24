@@ -1,5 +1,4 @@
-# app/repositories/cliente_repositorio.py
-# Repositório: único lugar que faz consultas e gravações da tabela "clientes".
+
 
 from sqlalchemy.orm import Session
 

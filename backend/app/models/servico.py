@@ -1,12 +1,11 @@
-# backend/app/models/servico.py
-# Model da tabela "servicos": um pedido de um cliente a um prestador.
+
 
 from sqlalchemy import Column, Date, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship
 
 from app.database import ClasseBaseModelos
 
-# Valores que o status pode ter (o banco guarda texto livre, então a API valida)
+
 STATUS_SERVICO_VALIDOS = ("PENDENTE", "EM_ANDAMENTO", "CONCLUIDO", "CANCELADO", "RECUSADO")
 
 

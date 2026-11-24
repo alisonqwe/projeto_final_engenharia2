@@ -1,5 +1,4 @@
-# backend/app/models/prestador.py
-# Model da tabela "prestadores" (os profissionais autônomos).
+
 
 from sqlalchemy import Column, DateTime, Integer, String, Text, func
 
