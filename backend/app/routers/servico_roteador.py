@@ -1,9 +1,11 @@
 # app/routers/servico_roteador.py
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database import obter_sessao_banco
-from app.dependencias import exigir_cliente, exigir_prestador
+from app.dependencias import exigir_cliente, exigir_prestador, obter_usuario_logado
 from app.excecoes import (
     AcessoNegadoErro,
     ConflitoDeDadosErro,
@@ -14,6 +16,20 @@ from app.schemas.servico import ServicoDecisao, ServicoResposta, ServicoSolicita
 from app.services import servico_servico
 
 roteador_servicos = APIRouter(prefix="/servicos", tags=["Serviços"])
+
+
+@roteador_servicos.get("", response_model=List[ServicoResposta])
+def listar_servicos_rota(
+    usuario_logado: dict = Depends(obter_usuario_logado),
+    sessao_banco: Session = Depends(obter_sessao_banco),
+):
+    """Lista os serviços do cliente ou prestador autenticado."""
+    try:
+        return servico_servico.listar_servicos_usuario(
+            sessao_banco, usuario_logado["id"], usuario_logado["tipo"]
+        )
+    except AcessoNegadoErro as erro:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(erro))
 
 
 @roteador_servicos.post("", response_model=ServicoResposta, status_code=status.HTTP_201_CREATED)

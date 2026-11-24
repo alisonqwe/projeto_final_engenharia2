@@ -14,6 +14,15 @@ from app.repositories import prestador_repositorio, servico_repositorio
 from app.schemas.servico import ServicoSolicitacao
 
 
+def listar_servicos_usuario(sessao_banco: Session, id_usuario: int, tipo_usuario: str) -> list[Servico]:
+    """Lista somente os serviços associados ao usuário autenticado."""
+    if tipo_usuario == "CLIENTE":
+        return servico_repositorio.buscar_servicos_do_cliente(sessao_banco, id_usuario)
+    if tipo_usuario == "PRESTADOR":
+        return servico_repositorio.buscar_servicos_do_prestador(sessao_banco, id_usuario)
+    raise AcessoNegadoErro("Apenas clientes e prestadores podem consultar serviços.")
+
+
 def solicitar_servico(sessao_banco: Session, id_cliente: int, dados_solicitacao: ServicoSolicitacao) -> Servico:
     """RF06: o cliente solicita um serviço a um prestador."""
     if dados_solicitacao.data_inicial < date.today():

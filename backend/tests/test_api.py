@@ -54,6 +54,22 @@ def autorizacao(token):
     return {"Authorization": f"Bearer {token}"}
 
 
+def criar_solicitacao(cliente, token_cliente, id_prestador, nome):
+    resposta = cliente.post(
+        "/servicos",
+        headers=autorizacao(token_cliente),
+        json={
+            "prestador_id": id_prestador,
+            "nome": nome,
+            "endereco": "Rua das Flores, 10",
+            "descricao": "Serviço solicitado para teste automatizado",
+            "data_inicial": (date.today() + timedelta(days=1)).isoformat(),
+        },
+    )
+    assert resposta.status_code == 201, resposta.text
+    return resposta.json()
+
+
 def test_cadastro_cliente_retorna_201_e_nao_expõe_senha(cliente_teste):
     cliente = cadastrar_cliente(cliente_teste)
 
@@ -134,6 +150,42 @@ def test_cliente_solicita_servico_para_prestador(cliente_teste):
     assert resposta.json()["cliente_id"] == cliente["id"]
     assert resposta.json()["prestador_id"] == prestador["id"]
     assert resposta.json()["status"] == "PENDENTE"
+
+
+def test_cliente_lista_apenas_seus_servicos(cliente_teste):
+    cadastrar_cliente(cliente_teste, "1")
+    cadastrar_cliente(cliente_teste, "2")
+    prestador = cadastrar_prestador(cliente_teste)
+    token_cliente_1 = fazer_login(cliente_teste, "cliente1@teste.com", "CLIENTE")
+    token_cliente_2 = fazer_login(cliente_teste, "cliente2@teste.com", "CLIENTE")
+
+    servico_cliente_1 = criar_solicitacao(
+        cliente_teste, token_cliente_1, prestador["id"], "Serviço do cliente 1"
+    )
+    criar_solicitacao(cliente_teste, token_cliente_2, prestador["id"], "Serviço do cliente 2")
+
+    resposta = cliente_teste.get("/servicos", headers=autorizacao(token_cliente_1))
+
+    assert resposta.status_code == 200
+    assert [servico["id"] for servico in resposta.json()] == [servico_cliente_1["id"]]
+
+
+def test_prestador_lista_apenas_seus_servicos(cliente_teste):
+    cadastrar_cliente(cliente_teste)
+    prestador_1 = cadastrar_prestador(cliente_teste, "1")
+    prestador_2 = cadastrar_prestador(cliente_teste, "2")
+    token_cliente = fazer_login(cliente_teste, "cliente1@teste.com", "CLIENTE")
+    token_prestador_1 = fazer_login(cliente_teste, "prestador1@teste.com", "PRESTADOR")
+
+    servico_prestador_1 = criar_solicitacao(
+        cliente_teste, token_cliente, prestador_1["id"], "Serviço do prestador 1"
+    )
+    criar_solicitacao(cliente_teste, token_cliente, prestador_2["id"], "Serviço do prestador 2")
+
+    resposta = cliente_teste.get("/servicos", headers=autorizacao(token_prestador_1))
+
+    assert resposta.status_code == 200
+    assert [servico["id"] for servico in resposta.json()] == [servico_prestador_1["id"]]
 
 
 def test_prestador_pode_aceitar_e_nao_pode_responder_duas_vezes(cliente_teste):
