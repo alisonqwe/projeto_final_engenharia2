@@ -120,7 +120,6 @@ function App() {
           <div className="trust"><ShieldCheck size={17}/> Cadastro simples · Contato direto · Solicitações organizadas</div>
         </div>
         <div className="hero-art"><div className="art-circle"><div className="art-card main-art"><div className="art-icon"><Wrench size={27}/></div><div><b>Seu próximo serviço</b><small>Encontre quem entende do assunto</small></div><CheckCircle2 className="check" size={22}/></div><div className="art-card mini-art"><div className="avatar">JS</div><div><b>João Silva</b><small>Eletricista · Disponível</small></div><span className="online"/></div><div className="art-sticker"><BriefcaseBusiness size={24}/><b>Conexões que resolvem.</b></div></div></div>
-        </div>
         <div className="feature-row"><div><Search/><b>Encontre</b><span>Busque por especialidade e bairro.</span></div><div><CalendarDays/><b>Solicite</b><span>Envie os detalhes e a data desejada.</span></div><div><CheckCircle2/><b>Acompanhe</b><span>Veja o andamento das solicitações.</span></div></div>
       </section>}
 
@@ -140,7 +139,7 @@ function App() {
             <Field label="E-mail" type="email" required value={(registerRole==='CLIENTE'?client:pro).email} onChange={e=>registerRole==='CLIENTE'?setClient({...client,email:e.target.value}):setPro({...pro,email:e.target.value})} placeholder="voce@email.com"/>
             <Field label="Senha (mín. 8 caracteres)" type="password" minLength="8" maxLength="72" required value={(registerRole==='CLIENTE'?client:pro).senha} onChange={e=>registerRole==='CLIENTE'?setClient({...client,senha:e.target.value}):setPro({...pro,senha:e.target.value})} placeholder="Crie uma senha"/>
             <Field label="Contato" required minLength="10" maxLength="20" value={(registerRole==='CLIENTE'?client:pro).contato} onChange={e=>registerRole==='CLIENTE'?setClient({...client,contato:e.target.value}):setPro({...pro,contato:e.target.value})} placeholder="(00) 00000-0000"/>
-            <Field label="CPF (11 números)" required pattern="[0-9]{11}" maxLength="11" value={(registerRole==='CLIENTE'?client:pro).cpf} onChange={e=>registerRole==='CLIENTE'?setClient({...client,cpf:e.target.value.replace(/\\D/g,'')}):setPro({...pro,cpf:e.target.value.replace(/\\D/g,'')})} placeholder="Somente números"/>
+            <Field label="CPF (11 números)" required pattern="[0-9]{11}" maxLength="11" value={(registerRole==='CLIENTE'?client:pro).cpf} onChange={e=>registerRole==='CLIENTE'?setClient({...client,cpf:e.target.value.replace(/\D/g,'')}):setPro({...pro,cpf:e.target.value.replace(/\D/g,'')})} placeholder="Somente números"/>
             <Field label="Endereço" value={(registerRole==='CLIENTE'?client:pro).endereco} onChange={e=>registerRole==='CLIENTE'?setClient({...client,endereco:e.target.value}):setPro({...pro,endereco:e.target.value})} placeholder="Rua, número, complemento"/>
             {registerRole==='PRESTADOR' && <>
               <Field label="Bairro" value={pro.bairro} onChange={e=>setPro({...pro,bairro:e.target.value})} placeholder="Seu bairro"/>
