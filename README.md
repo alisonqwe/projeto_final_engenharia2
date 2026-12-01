@@ -9,7 +9,7 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 | Parte | Situação |
 |---|---|
 | Back-end (API REST + banco de dados) | Funcionalidades principais implementadas; 22 casos manuais documentados e 8 testes automatizados |
-| Front-end (React + Vite) | Implementado e integrado às rotas principais da API (cadastro, login, busca, solicitação e acompanhamento) |
+| Front-end (React + Vite) | Implementado com identidade visual padronizada (regra 60-30-10) e integrado às rotas principais da API |
 
 ## Equipe
 
@@ -30,11 +30,15 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 | RF07 | Aceitar ou recusar um serviço (somente o prestador dono dele) | `PATCH /servicos/{id}/resposta` |
 | — | Consultar os serviços do cliente ou prestador autenticado | `GET /servicos` |
 
-## Tecnologias
+## Tecnologias e Identidade Visual
 
 - **Back-end:** Python 3.10+, FastAPI, Uvicorn, SQLAlchemy, PyMySQL, Pydantic, bcrypt, PyJWT e python-dotenv
 - **Banco de dados:** MariaDB / MySQL
-- **Front-end:** React, Vite, Lucide Icons
+- **Front-end:** React 19, Vite 8, Lucide Icons e CSS puro com variáveis customizadas
+- **Paleta de Cores (Regra 60-30-10):**
+  - **60% Neutros (Base):** `#f7f8fa` (fundo) e `#ffffff` (superfícies e cartões)
+  - **30% Secundárias (Identidade e apoio):** `#5E779F` (azul ardósia) e `#A384B0` (lilás suave)
+  - **10% Destaque (Ações e CTAs):** `#EF9500` (âmbar vibrante)
 
 ## Estrutura do repositório
 
@@ -43,7 +47,7 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 ├── backend/                 # API REST em FastAPI
 │   └── README.md            # Documentação detalhada do back-end, banco e testes
 ├── frontend/                # Interface web em React + Vite
-│   └── README.md            # Documentação detalhada do front-end
+│   └── README.md            # Documentação detalhada do front-end e identidade visual
 ├── diagramas do projeto/    # Diagrama de classes, diagrama do banco e script SQL
 ├── prints_testes/           # Evidências de execução e testes
 ├── README.md                # Visão geral e guia rápido (este arquivo)
@@ -55,7 +59,7 @@ Projeto da disciplina **Engenharia de Software II** (prof. Raí Araújo de Miran
 ### 1. Pré-requisitos
 
 - Python 3.10 ou superior
-- Node.js 20 ou superior (com `npm`)
+- Node.js 20.19+ ou 22+ (com `npm`)
 - MariaDB ou MySQL em execução
 - Git
 
@@ -122,7 +126,7 @@ npm run dev
 ## Documentação específica
 
 - **Back-end (arquitetura, banco, Swagger e Pytest):** [`backend/README.md`](./backend/README.md)
-- **Front-end (telas, configuração e fluxo de teste):** [`frontend/README.md`](./frontend/README.md)
+- **Front-end (telas, paleta 60-30-10, configuração e fluxo de teste):** [`frontend/README.md`](./frontend/README.md)
 
 ## Como colaborar
 
