@@ -1,6 +1,6 @@
 # Front-end — Conecta Serviços
 
-Interface web desenvolvida em **React + Vite**, integrada às rotas da API FastAPI para cadastro, autenticação, busca de profissionais e gerenciamento de solicitações de serviço.
+Interface web responsiva desenvolvida em **React + Vite**, integrada às rotas da API FastAPI para cadastro, autenticação, busca de profissionais e gerenciamento de solicitações de serviço.
 
 ## Estrutura de pastas
 
@@ -10,16 +10,26 @@ frontend/
 │   ├── api.js           # Cliente HTTP para comunicação com a API REST
 │   ├── App.jsx          # Componente principal, navegação e telas da aplicação
 │   ├── main.jsx         # Ponto de entrada da aplicação React
-│   └── style.css        # Estilização global da interface
+│   └── style.css        # Estilização global, responsividade e tokens da paleta 60-30-10
 ├── index.html           # Template HTML principal
 ├── .env.example         # Modelo de variáveis de ambiente
 └── package.json         # Dependências e scripts NPM
 ```
 
+## Identidade Visual (Regra 60-30-10)
+
+A estilização (`src/style.css`) utiliza variáveis CSS estruturadas na proporção **60-30-10** para garantir hierarquia visual e legibilidade:
+
+| Proporção | Papel na Interface | Cores Aplicadas | Onde aparece |
+|---|---|---|---|
+| **60%** | Base e leitura | `#f7f8fa`, `#ffffff`, `#142235` | Fundo da página, cartões, barra superior e tipografia principal |
+| **30%** | Identidade e apoio | `#5E779F` (Azul Ardósia) e `#A384B0` (Lilás) | Logotipo, títulos em destaque, ícones, abas ativas, badges e elementos gráficos |
+| **10%** | Ação e destaque | `#EF9500` (Âmbar) | Botões principais (CTAs), indicadores de status online e estados de foco |
+
 ## Funcionalidades disponíveis
 
 - Cadastro de **Cliente** e de **Prestador**, com validações básicas e campos específicos por perfil.
-- Login por tipo de conta (`CLIENTE` ou `PRESTADOR`), com armazenamento do token JWT no navegador.
+- Login por tipo de conta (`CLIENTE` ou `PRESTADOR`), com armazenamento do token JWT no `localStorage`.
 - Busca de prestadores filtrada por **especialidade** e **bairro**.
 - Modal de solicitação de serviço por cliente autenticado.
 - Listagem e acompanhamento de **Meus serviços** para o usuário autenticado.
@@ -33,6 +43,8 @@ frontend/
 Certifique-se de que o banco de dados e a API FastAPI estejam rodando em `http://127.0.0.1:8000` (consulte [`../backend/README.md`](../backend/README.md)).
 
 ### 2. Instale e inicie o front-end
+
+> **Requisito:** Node.js `20.19+` ou `22+`.
 
 #### Linux / macOS
 ```bash
@@ -76,3 +88,4 @@ Acesse o endereço exibido no terminal (normalmente `http://localhost:5173`).
 - **Identificação do prestador nos pedidos:** a listagem de serviços da API retorna `prestador_id`, exibido como identificador nos cards de acompanhamento.
 - **Paginação:** a busca carrega até 50 resultados por consulta (sem controles de página na interface atual).
 - **CORS:** configurado no `backend/app/main.py` para `http://localhost:5173` e `http://127.0.0.1:5173`.
+````[cite: 1, 5, 6, 12]
